@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Boho Bubs &amp; Co. — Proposed Mockup by Lush &amp; Co.</title>
+<meta name="description" content="A proposed concept design for Boho Bubs & Co. by Lush & Co. — not a live website." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Warm boho palette */
+    --cream: #fff8f0;
+    --sand: #f2e8d5;
+    --sand-deep: #ebdfc6;
+    --linen: #f5ebd7;
+
+    --terracotta: #b8593a;
+    --terracotta-deep: #8b3f26;
+    --terracotta-soft: #d2785a;
+
+    --mustard: #d4a03a;
+    --mustard-deep: #a87a1f;
+    --mustard-soft: #e5b860;
+
+    --peach: #e5a088;
+    --peach-soft: #f0c6b3;
+
+    --rust: #8b4a2c;
+    --rust-deep: #5e2f1a;
+
+    --sage: #7e8c6c;
+    --forest: #5c6e4a;
+
+    --ink: #3a2818;
+    --ink-soft: #5e4730;
+    --ink-mute: #8a755c;
+    --ink-faint: #b3a48a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .display { font-family: 'Caprasimo', serif; }
+  .script { font-family: 'Caveat', cursive; }
+
+  /* ═══ MOCKUP DISCLOSURE ═══ */
+  .mockup-banner {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.7rem 1rem;
+    text-align: center;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 200;
+  }
+  .mockup-banner b {
+    font-family: 'Caprasimo', serif;
+    color: var(--mustard);
+    margin-right: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .mockup-banner a {
+    color: var(--mustard-soft);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ═══ TOP UTILITY BAR ═══ */
+  .top-bar {
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 0.55rem 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .top-bar .script {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    margin-right: 0.4rem;
+    color: var(--mustard-soft);
+  }
+
+  /* ═══ NAV ═══ */
+  nav {
+    background: var(--cream);
+    padding: 1.4rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(58, 40, 24, 0.08);
+    position: relative;
+    z-index: 80;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+  .logo .sun-mark {
+    width: 44px;
+    height: 44px;
+    color: var(--terracotta);
+  }
+  .logo .wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .logo .name {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.45rem;
+    color: var(--terracotta);
+    letter-spacing: 0.005em;
+  }
+  .logo .tagline {
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem;
+    color: var(--ink-mute);
+    margin-top: 0.1rem;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.2rem;
+    align-items: center;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--terracotta); }
+  nav .cart {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink);
+  }
+  nav .cart-icon {
+    width: 22px; height: 22px;
+    color: var(--ink);
+  }
+  nav .cart-count {
+    background: var(--terracotta);
+    color: var(--cream);
+    font-size: 0.7rem;
+    width: 18px; height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+
+  /* ═══ HERO ═══ */
+  .hero {
+    background: var(--cream);
+    padding: 5rem 2rem 7rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .hero-eyebrow svg { width: 28px; height: 28px; color: var(--mustard); }
+
+  .hero h1 {
+    font-family: 'Caprasimo', serif;
+    font-size: clamp(3.2rem, 7vw, 5.8rem);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 1.6rem;
+    letter-spacing: -0.005em;
+  }
+  .hero h1 .accent { color: var(--terracotta); }
+  .hero h1 .accent-mustard { color: var(--mustard-deep); }
+  .hero h1 .underline-wave {
+    display: inline-block;
+    position: relative;
+  }
+  .hero h1 .underline-wave::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6 Q 12.5 0, 25 6 T 50 6 T 75 6 T 100 6' stroke='%23d4a03a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  .hero p.lede {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 32rem;
+    margin-bottom: 2.2rem;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 1.05rem 2rem;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--terracotta-deep);
+  }
+  .btn-primary:hover {
+    background: var(--terracotta-deep);
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--terracotta-deep);
+  }
+  .btn-primary::after { content: "→"; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 1.05rem 2rem;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* Hero sun illustration */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-art .sun-large {
+    width: 90%;
+    max-width: 480px;
+    color: var(--mustard);
+  }
+  .hero-art .float-1 { position: absolute; top: 8%; left: 5%; width: 60px; color: var(--terracotta); animation: float 4s ease-in-out infinite; }
+  .hero-art .float-2 { position: absolute; bottom: 12%; right: 5%; width: 50px; color: var(--peach); animation: float 5s ease-in-out infinite reverse; }
+  .hero-art .float-3 { position: absolute; top: 20%; right: 12%; width: 38px; color: var(--mustard-deep); animation: float 4.5s ease-in-out 1s infinite; }
+  .hero-art .float-4 { position: absolute; bottom: 25%; left: 8%; width: 42px; color: var(--sage); animation: float 5.5s ease-in-out 0.5s infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ═══ WAVY DIVIDER ═══ */
+  .wave-divider {
+    width: 100%;
+    height: 60px;
+    display: block;
+  }
+  .wave-divider svg { width: 100%; height: 100%; display: block; }
+
+  /* ═══ TRUST STRIP ═══ */
+  .trust-strip {
+    background: var(--sand);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .trust-strip .label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--ink-mute);
+    margin-bottom: 0.8rem;
+  }
+  .trust-strip .badges {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .trust-strip .badge {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+  }
+  .trust-strip .badge.pill {
+    background: var(--cream);
+    padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    border: 1px dashed var(--ink-faint);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  /* ═══ SECTIONS ═══ */
+  section { position: relative; }
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .section-pad {
+    padding: 6.5rem 0;
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 38rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--terracotta);
+    margin-bottom: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-eyebrow svg {
+    width: 26px; height: 26px;
+    color: var(--mustard);
+  }
+  .section h2,
+  .products .section-head h2,
+  .bundles .section-head h2,
+  .how-it-works .section-head h2,
+  .why-love .section-head h2 {
+    font-family: 'Caprasimo', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    letter-spacing: -0.005em;
+  }
+  .section h2 .accent,
+  .products h2 .accent,
+  .bundles h2 .accent,
+  .how-it-works h2 .accent,
+  .why-love h2 .accent { color: var(--terracotta); }
+  .section h2 .accent-mustard,
+  .products h2 .accent-mustard,
+  .bundles h2 .accent-mustard,
+  .how-it-works h2 .accent-mustard,
+  .why-love h2 .accent-mustard { color: var(--mustard-deep); }
+  .section .section-lede {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+
+  /* ═══ START HERE ═══ */
+  .start-here {
+    background: var(--cream);
+  }
+  .paths-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .path-card {
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    position: relative;
+    border: 2px solid transparent;
+  }
+  .path-card:nth-child(1) { background: var(--linen); }
+  .path-card:nth-child(2) { background: #f6dccc; }
+  .path-card:nth-child(3) { background: #f5e6c4; }
+
+  .path-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 20px 40px -20px rgba(58, 40, 24, 0.25);
+  }
+  .path-card:nth-child(2):hover { transform: translateY(-6px) rotate(1deg); }
+
+  .path-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--cream);
+  }
+  .path-card:nth-child(1) .path-icon { color: var(--mustard-deep); }
+  .path-card:nth-child(2) .path-icon { color: var(--terracotta); }
+  .path-card:nth-child(3) .path-icon { color: var(--sage); }
+
+  .path-card .path-num {
+    font-family: 'Caveat', cursive;
+    color: var(--ink-mute);
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+  .path-card h3 {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.55rem;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+    line-height: 1.15;
+  }
+  .path-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.55;
+  }
+  .path-card .path-link {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.92rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .path-card .path-link:hover { gap: 0.7rem; }
+
+  /* ═══ PRODUCTS ═══ */
+  .products {
+    background: var(--sand);
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
+  }
+  .product-group {
+    margin-bottom: 4rem;
+  }
+  .product-group:last-child { margin-bottom: 0; }
+  .product-group-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px dashed var(--ink-faint);
+  }
+  .product-group-icon {
+    width: 38px; height: 38px;
+    color: var(--terracotta);
+  }
+  .product-group h3 {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.7rem;
+    color: var(--ink);
+    flex: 1;
+  }
+  .product-group .group-count {
+    font-family: 'Caveat', cursive;
+    color: var(--ink-mute);
+    font-size: 1.1rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    text-align: center;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -16px rgba(58, 40, 24, 0.2);
+  }
+  .product-mockup {
+    aspect-ratio: 1;
+    background: var(--linen);
+    border-radius: 16px;
+    margin-bottom: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 8px 16px -8px rgba(58, 40, 24, 0.15);
+  }
+  .product-card:nth-child(2n) .product-mockup { transform: rotate(1.5deg); }
+  .product-mockup .doodle-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    color: var(--terracotta-soft);
+    padding: 20%;
+  }
+  .product-mockup .label {
+    position: relative;
+    z-index: 1;
+    background: var(--cream);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-family: 'Caveat', cursive;
+    color: var(--terracotta);
+    font-size: 1.05rem;
+    box-shadow: 0 2px 6px rgba(58, 40, 24, 0.1);
+  }
+  .product-card h4 {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+    line-height: 1.2;
+  }
+  .product-card .benefit {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .product-card .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--ink-faint);
+  }
+  .product-card .price {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.25rem;
+    color: var(--terracotta);
+  }
+  .product-card .download-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .product-card .download-btn:hover {
+    background: var(--terracotta);
+  }
+
+  /* ═══ BUNDLES (color block) ═══ */
+  .bundles {
+    background: var(--terracotta);
+    color: var(--cream);
+    padding: 6.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .bundles::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.15'%3E%3Ccircle cx='50' cy='50' r='40'/%3E%3Ccircle cx='50' cy='50' r='30'/%3E%3Ccircle cx='50' cy='50' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  .bundles-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .bundles .section-head h2 { color: var(--cream); }
+  .bundles .section-head h2 .accent { color: var(--mustard-soft); }
+  .bundles .section-eyebrow { color: var(--mustard-soft); }
+  .bundles .section-lede { color: rgba(255, 248, 240, 0.85); }
+
+  .bundles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .bundle-card {
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .bundle-card::before {
+    content: attr(data-save);
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-family: 'Caprasimo', serif;
+    font-size: 0.95rem;
+    transform: rotate(8deg);
+    box-shadow: 0 3px 0 var(--mustard-deep);
+  }
+  .bundle-card .bundle-name {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.85rem;
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+    line-height: 1.1;
+    max-width: 70%;
+  }
+  .bundle-card .bundle-desc {
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .bundle-card .bundle-includes {
+    list-style: none;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--ink-faint);
+  }
+  .bundle-card .bundle-includes li {
+    padding: 0.32rem 0;
+    color: var(--ink);
+    font-size: 0.93rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .bundle-card .bundle-includes li::before {
+    content: "✦";
+    color: var(--terracotta);
+    font-size: 0.8rem;
+  }
+  .bundle-card .bundle-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bundle-card .bundle-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .bundle-card .bundle-was {
+    color: var(--ink-mute);
+    text-decoration: line-through;
+    font-size: 0.95rem;
+  }
+  .bundle-card .bundle-now {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.7rem;
+    color: var(--terracotta);
+  }
+
+  /* ═══ BRAND STORY ═══ */
+  .brand-story {
+    background: var(--cream);
+    padding: 7rem 2rem;
+  }
+  .brand-story-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .brand-story-art {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--peach-soft);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-story-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+  }
+  .brand-story-art .placeholder-stamp {
+    position: relative;
+    z-index: 2;
+    background: var(--cream);
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    transform: rotate(-3deg);
+    text-align: center;
+    border: 2px dashed var(--terracotta);
+  }
+  .brand-story-art .placeholder-stamp .script {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--terracotta);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .brand-story-art .placeholder-stamp .label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .brand-story-art .doodle {
+    position: absolute;
+    color: var(--terracotta);
+    z-index: 1;
+  }
+  .brand-story-art .doodle-1 { top: 8%; left: 8%; width: 50px; }
+  .brand-story-art .doodle-2 { bottom: 10%; right: 10%; width: 60px; }
+  .brand-story-art .doodle-3 { top: 15%; right: 15%; width: 32px; }
+
+  .brand-story-content .script-intro {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+  .brand-story-content h2 {
+    font-family: 'Caprasimo', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.005em;
+  }
+  .brand-story-content h2 .accent { color: var(--terracotta); }
+  .brand-story-content p {
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .brand-story-content .signature {
+    margin-top: 1.5rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.55rem;
+    color: var(--terracotta);
+  }
+  .brand-story-content .signature small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+
+  /* ═══ HOW IT WORKS ═══ */
+  .how-it-works {
+    background: var(--sand);
+    padding: 6.5rem 2rem;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .step {
+    text-align: center;
+    position: relative;
+  }
+  .step-icon {
+    width: 84px;
+    height: 84px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.4rem;
+    color: var(--terracotta);
+    border: 2px solid var(--terracotta);
+    position: relative;
+  }
+  .step-icon svg { width: 38px; height: 38px; }
+  .step-num {
+    position: absolute;
+    top: -10px; right: -10px;
+    background: var(--mustard);
+    color: var(--ink);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Caprasimo', serif;
+    font-size: 1rem;
+    border: 2px solid var(--cream);
+  }
+  .step h4 {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .step p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    max-width: 18rem;
+    margin: 0 auto;
+  }
+  /* Connecting wavy line between steps */
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 42px;
+    left: 16.5%;
+    right: 16.5%;
+    height: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2 Q 12.5 0, 25 2 T 50 2 T 75 2 T 100 2' stroke='%23b8593a' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-dasharray='3 3' opacity='0.4'/%3E%3C/svg%3E");
+    background-size: auto 100%;
+    background-repeat: repeat-x;
+    z-index: 0;
+  }
+
+  /* ═══ WHY YOU'LL LOVE US ═══ */
+  .why-love {
+    background: var(--cream);
+    padding: 6.5rem 2rem;
+  }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .reason {
+    text-align: center;
+  }
+  .reason-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 1.2rem;
+    color: var(--mustard-deep);
+  }
+  .reason h4 {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .reason p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  /* ═══ FREEBIE / NEWSLETTER ═══ */
+  .freebie {
+    background: var(--mustard);
+    padding: 5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .freebie-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .freebie .doodle-bg {
+    position: absolute;
+    color: var(--cream);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .freebie .doodle-bg-1 { top: -30px; left: -30px; width: 180px; }
+  .freebie .doodle-bg-2 { bottom: -40px; right: 5%; width: 140px; }
+
+  .freebie-content .script {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--rust-deep);
+    margin-bottom: 0.4rem;
+  }
+  .freebie-content h2 {
+    font-family: 'Caprasimo', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    letter-spacing: -0.005em;
+  }
+  .freebie-content p {
+    color: var(--rust-deep);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    max-width: 28rem;
+  }
+  .freebie-form {
+    display: flex;
+    gap: 0.6rem;
+    background: var(--cream);
+    padding: 0.55rem;
+    border-radius: 999px;
+    box-shadow: 0 6px 0 var(--mustard-deep);
+    max-width: 30rem;
+  }
+  .freebie-form input {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .freebie-form input:focus { outline: none; }
+  .freebie-form input::placeholder { color: var(--ink-mute); }
+  .freebie-form button {
+    background: var(--terracotta);
+    color: var(--cream);
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: background 0.2s;
+  }
+  .freebie-form button:hover { background: var(--terracotta-deep); }
+  .freebie-fineprint {
+    font-family: 'Caveat', cursive;
+    color: var(--rust-deep);
+    font-size: 1.05rem;
+    margin-top: 0.8rem;
+  }
+
+  .freebie-art {
+    aspect-ratio: 1;
+    background: var(--cream);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(2deg);
+    box-shadow: 0 12px 0 var(--mustard-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .freebie-art .freebie-doodle {
+    width: 70%;
+    color: var(--terracotta);
+  }
+  .freebie-art .stamp {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    background: var(--mustard);
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: var(--ink);
+    box-shadow: 0 2px 0 var(--mustard-deep);
+  }
+
+  /* ═══ FOOTER ═══ */
+  footer {
+    background: var(--rust-deep);
+    color: var(--cream);
+    padding: 4.5rem 2rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .logo .name { color: var(--mustard-soft); }
+  .footer-brand .logo .sun-mark { color: var(--mustard); }
+  .footer-brand .logo .tagline { color: rgba(255, 248, 240, 0.6); }
+  .footer-brand p {
+    color: rgba(255, 248, 240, 0.7);
+    font-size: 0.93rem;
+    line-height: 1.65;
+    margin-top: 1rem;
+    max-width: 26rem;
+  }
+  .footer-col h5 {
+    font-family: 'Caprasimo', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    color: var(--mustard-soft);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    padding: 0.32rem 0;
+    color: rgba(255, 248, 240, 0.72);
+    font-size: 0.92rem;
+  }
+  .footer-col a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--mustard-soft); }
+  .social-row {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .social-row a {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 248, 240, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    transition: all 0.2s;
+  }
+  .social-row a:hover {
+    background: var(--mustard);
+    color: var(--ink);
+  }
+  .social-row svg { width: 18px; height: 18px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 248, 240, 0.12);
+    padding-top: 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+    color: rgba(255, 248, 240, 0.5);
+    gap: 1rem;
+  }
+  .built-by a {
+    color: var(--mustard-soft);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(229, 184, 96, 0.4);
+  }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 1100px) {
+    .reasons-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    nav ul { gap: 1.5rem; }
+    nav ul li:nth-child(n+5):not(:last-child) { display: none; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.4rem; }
+    nav ul li:not(:last-child) { display: none; }
+    .top-bar { font-size: 0.75rem; padding: 0.5rem 1rem; }
+    .hero { padding: 3rem 1.4rem 4rem; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-art { max-width: 360px; margin: 0 auto; }
+    .container { padding: 0 1.4rem; }
+    .section-pad { padding: 4.5rem 0; }
+    .paths-grid { grid-template-columns: 1fr; }
+    .products { padding: 4.5rem 1.4rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .bundles { padding: 4.5rem 1.4rem; }
+    .bundles-grid { grid-template-columns: 1fr; }
+    .brand-story { padding: 4.5rem 1.4rem; }
+    .brand-story-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .how-it-works { padding: 4.5rem 1.4rem; }
+    .steps { grid-template-columns: 1fr; gap: 3rem; }
+    .steps::before { display: none; }
+    .why-love { padding: 4.5rem 1.4rem; }
+    .reasons-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .freebie { padding: 3.5rem 1.4rem; }
+    .freebie-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .freebie-art { max-width: 300px; margin: 0 auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; }
+    footer { padding: 3rem 1.4rem 2rem; }
+  }
+  @media (max-width: 500px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .reasons-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ MOCKUP DISCLOSURE ═══ -->
+<div class="mockup-banner">
+  <b>★ PROPOSED MOCKUP</b>
+  This is a concept design by <a href="https://lushand.co" target="_blank" rel="noopener">Lush &amp; Co.</a> — Boho Bubs &amp; Co. is a real business in development; this is not a live website.
+</div>
+
+<!-- ═══ TOP UTILITY BAR ═══ -->
+<div class="top-bar">
+  <span class="script">psst…</span>
+  Free <em>Daily Rhythm</em> printable on every order over $25
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="logo">
+    <!-- Sun-face logo mark (custom inline SVG) -->
+    <svg class="sun-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- 8 wavy rays -->
+      <g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M 50 5 Q 47 12 50 18 Q 53 12 50 5"/>
+        <path d="M 82 18 Q 76 22 75 28 Q 80 26 82 18"/>
+        <path d="M 95 50 Q 88 47 82 50 Q 88 53 95 50"/>
+        <path d="M 82 82 Q 76 78 72 75 Q 76 80 82 82"/>
+        <path d="M 50 95 Q 47 88 50 82 Q 53 88 50 95"/>
+        <path d="M 18 82 Q 22 76 28 75 Q 24 80 18 82"/>
+        <path d="M 5 50 Q 12 47 18 50 Q 12 53 5 50"/>
+        <path d="M 18 18 Q 24 22 28 25 Q 22 22 18 18"/>
+      </g>
+      <!-- Face circle -->
+      <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="3" fill="none"/>
+      <!-- Eyes -->
+      <circle cx="42" cy="46" r="2" fill="currentColor"/>
+      <circle cx="58" cy="46" r="2" fill="currentColor"/>
+      <!-- Smile -->
+      <path d="M 42 56 Q 50 62 58 56" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Cheeks -->
+      <circle cx="38" cy="54" r="2" fill="currentColor" opacity="0.4"/>
+      <circle cx="62" cy="54" r="2" fill="currentColor" opacity="0.4"/>
+    </svg>
+    <div class="wordmark">
+      <span class="name">Boho Bubs &amp; Co.</span>
+      <span class="tagline">— slow days, soft rhythms</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#start-here">Start Here</a></li>
+    <li><a href="#bundles">Bundles</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#freebie">Free Printable</a></li>
+    <li>
+      <a href="#" class="cart">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span class="cart-count">0</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg>
+        for slow days &amp; little wonders
+      </span>
+      <h1>
+        Gentle <span class="accent">rhythms</span><br/>
+        for little days &amp;<br/>
+        <span class="underline-wave">growing hearts</span>.
+      </h1>
+      <p class="lede">
+        Thoughtfully designed printables for moms raising little ones. Daily rhythm tools, emotion charts, gratitude journals — all the small, intentional things that make slow days possible.
+      </p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn-primary">Browse printables</a>
+        <a href="#start-here" class="btn-secondary">Where do I start?</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <!-- Big animated sun -->
+      <svg class="sun-large" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 16 wavy rays -->
+        <g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M 100 10 Q 96 25 100 40 Q 104 25 100 10"/>
+          <path d="M 135 18 Q 128 30 122 42 Q 132 32 135 18"/>
+          <path d="M 165 40 Q 152 48 142 58 Q 158 50 165 40"/>
+          <path d="M 182 75 Q 168 78 156 86 Q 175 80 182 75"/>
+          <path d="M 190 100 Q 175 96 160 100 Q 175 104 190 100"/>
+          <path d="M 182 125 Q 168 122 156 114 Q 175 120 182 125"/>
+          <path d="M 165 160 Q 152 152 142 142 Q 158 150 165 160"/>
+          <path d="M 135 182 Q 128 170 122 158 Q 132 168 135 182"/>
+          <path d="M 100 190 Q 96 175 100 160 Q 104 175 100 190"/>
+          <path d="M 65 182 Q 72 170 78 158 Q 68 168 65 182"/>
+          <path d="M 35 160 Q 48 152 58 142 Q 42 150 35 160"/>
+          <path d="M 18 125 Q 32 122 44 114 Q 25 120 18 125"/>
+          <path d="M 10 100 Q 25 96 40 100 Q 25 104 10 100"/>
+          <path d="M 18 75 Q 32 78 44 86 Q 25 80 18 75"/>
+          <path d="M 35 40 Q 48 48 58 58 Q 42 50 35 40"/>
+          <path d="M 65 18 Q 72 30 78 42 Q 68 32 65 18"/>
+        </g>
+        <!-- Face -->
+        <circle cx="100" cy="100" r="48" stroke="currentColor" stroke-width="3" fill="none"/>
+        <!-- Eyes -->
+        <circle cx="84" cy="92" r="4" fill="currentColor"/>
+        <circle cx="116" cy="92" r="4" fill="currentColor"/>
+        <!-- Eyelashes -->
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="78" y1="84" x2="76" y2="80"/>
+          <line x1="84" y1="82" x2="84" y2="78"/>
+          <line x1="90" y1="84" x2="92" y2="80"/>
+          <line x1="110" y1="84" x2="108" y2="80"/>
+          <line x1="116" y1="82" x2="116" y2="78"/>
+          <line x1="122" y1="84" x2="124" y2="80"/>
+        </g>
+        <!-- Smile -->
+        <path d="M 80 112 Q 100 128 120 112" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Cheeks -->
+        <circle cx="74" cy="108" r="5" fill="currentColor" opacity="0.35"/>
+        <circle cx="126" cy="108" r="5" fill="currentColor" opacity="0.35"/>
+      </svg>
+
+      <!-- Floating decorative doodles -->
+      <svg class="float-1" viewBox="0 0 60 60" fill="none">
+        <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M 30 10 L 33 25 L 48 28 L 35 36 L 40 50 L 30 42 L 20 50 L 25 36 L 12 28 L 27 25 Z"/>
+        </g>
+      </svg>
+      <svg class="float-2" viewBox="0 0 50 50" fill="none">
+        <circle cx="25" cy="25" r="8" fill="currentColor"/>
+        <g fill="currentColor">
+          <ellipse cx="25" cy="10" rx="5" ry="9"/>
+          <ellipse cx="25" cy="40" rx="5" ry="9"/>
+          <ellipse cx="10" cy="25" rx="9" ry="5"/>
+          <ellipse cx="40" cy="25" rx="9" ry="5"/>
+          <ellipse cx="14" cy="14" rx="4" ry="6" transform="rotate(-45 14 14)"/>
+          <ellipse cx="36" cy="14" rx="4" ry="6" transform="rotate(45 36 14)"/>
+          <ellipse cx="14" cy="36" rx="4" ry="6" transform="rotate(45 14 36)"/>
+          <ellipse cx="36" cy="36" rx="4" ry="6" transform="rotate(-45 36 36)"/>
+        </g>
+      </svg>
+      <svg class="float-3" viewBox="0 0 38 38" fill="none">
+        <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M 19 4 L 19 34 M 4 19 L 34 19 M 8 8 L 30 30 M 30 8 L 8 30"/>
+        </g>
+      </svg>
+      <svg class="float-4" viewBox="0 0 42 42" fill="none">
+        <!-- Crescent moon -->
+        <path d="M 30 6 Q 16 6 16 21 Q 16 36 30 36 Q 18 30 18 21 Q 18 12 30 6 Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Wavy divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#f2e8d5"/>
+  </svg>
+</div>
+
+<!-- ═══ TRUST STRIP ═══ -->
+<div class="trust-strip">
+  <div class="label">— small, intentional, made with love —</div>
+  <div class="badges">
+    <span class="badge pill">Instant download</span>
+    <span class="badge pill">Print at home or shop</span>
+    <span class="badge pill">For ages 2 – 7</span>
+    <span class="badge pill">From a real mom</span>
+  </div>
+</div>
+
+<!-- ═══ START HERE ═══ -->
+<section class="start-here section-pad" id="start-here">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9 9H2l5.5 4.5L5 21l7-4.5L19 21l-2.5-7.5L22 9h-7z"/></svg>
+        not sure where to begin?
+      </span>
+      <h2>Start with what your <span class="accent">days need most.</span></h2>
+      <p class="section-lede">Every family has different rhythms. Pick the one that feels closest to where you are right now — and we'll meet you there.</p>
+    </div>
+
+    <div class="paths-grid">
+      <!-- Path 1 -->
+      <a href="#shop" class="path-card">
+        <div class="path-icon">
+          <!-- Sun for calm/rhythm -->
+          <svg width="48" height="48" viewBox="0 0 60 60" fill="none">
+            <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <line x1="30" y1="6" x2="30" y2="14"/>
+              <line x1="30" y1="46" x2="30" y2="54"/>
+              <line x1="6" y1="30" x2="14" y2="30"/>
+              <line x1="46" y1="30" x2="54" y2="30"/>
+              <line x1="13" y1="13" x2="19" y2="19"/>
+              <line x1="41" y1="41" x2="47" y2="47"/>
+              <line x1="47" y1="13" x2="41" y2="19"/>
+              <line x1="19" y1="41" x2="13" y2="47"/>
+            </g>
+            <circle cx="30" cy="30" r="12" stroke="currentColor" stroke-width="2.5" fill="none"/>
+            <circle cx="26" cy="28" r="1.5" fill="currentColor"/>
+            <circle cx="34" cy="28" r="1.5" fill="currentColor"/>
+            <path d="M 25 33 Q 30 37 35 33" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="path-num">— path one —</div>
+        <h3>Build a Calm<br/>Routine</h3>
+        <p>Daily rhythm cards, regulation tools, and visual schedules that bring predictability to messy days.</p>
+        <span class="path-link">See the rhythm collection →</span>
+      </a>
+
+      <!-- Path 2 -->
+      <a href="#shop" class="path-card">
+        <div class="path-icon">
+          <!-- Heart for emotions -->
+          <svg width="48" height="48" viewBox="0 0 60 60" fill="none">
+            <path d="M 30 50 C 30 50, 8 36, 8 22 C 8 14, 14 10, 18 10 C 24 10, 30 16, 30 16 C 30 16, 36 10, 42 10 C 46 10, 52 14, 52 22 C 52 36, 30 50, 30 50 Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <circle cx="22" cy="24" r="2" fill="currentColor"/>
+            <circle cx="38" cy="24" r="2" fill="currentColor"/>
+            <path d="M 23 32 Q 30 36 37 32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="path-num">— path two —</div>
+        <h3>Support Big<br/>Feelings</h3>
+        <p>Emotion charts, gratitude journals, and simple tools that help little ones name what they feel.</p>
+        <span class="path-link">See feelings collection →</span>
+      </a>
+
+      <!-- Path 3 -->
+      <a href="#shop" class="path-card">
+        <div class="path-icon">
+          <!-- Pencil + sparkles for learning -->
+          <svg width="48" height="48" viewBox="0 0 60 60" fill="none">
+            <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Pencil body -->
+              <path d="M 38 14 L 46 22 L 22 46 L 14 46 L 14 38 Z"/>
+              <!-- Pencil tip -->
+              <path d="M 14 38 L 14 46 L 22 46"/>
+              <!-- Eraser line -->
+              <line x1="40" y1="16" x2="44" y2="20"/>
+              <!-- Sparkles -->
+              <path d="M 50 8 L 51 12 L 55 13 L 51 14 L 50 18 L 49 14 L 45 13 L 49 12 Z" fill="currentColor"/>
+              <path d="M 8 12 L 9 15 L 12 16 L 9 17 L 8 20 L 7 17 L 4 16 L 7 15 Z" fill="currentColor"/>
+              <path d="M 52 32 L 52.5 33.5 L 54 34 L 52.5 34.5 L 52 36 L 51.5 34.5 L 50 34 L 51.5 33.5 Z" fill="currentColor"/>
+            </g>
+          </svg>
+        </div>
+        <div class="path-num">— path three —</div>
+        <h3>Encourage Learning<br/>&amp; Play</h3>
+        <p>Learning journals, calendars, and creative prompts that turn ordinary moments into curious ones.</p>
+        <span class="path-link">See learning collection →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products" id="shop">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        the full collection
+      </span>
+      <h2>Printables for <span class="accent-mustard">every kind of day.</span></h2>
+      <p class="section-lede">Every printable is designed to be a small, repeatable ritual — not a download you forget about.</p>
+    </div>
+
+    <!-- Group 1: Daily Rhythm & Regulation -->
+    <div class="product-group">
+      <div class="product-group-head">
+        <svg class="product-group-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="20" y1="4" x2="20" y2="8"/>
+            <line x1="20" y1="32" x2="20" y2="36"/>
+            <line x1="4" y1="20" x2="8" y2="20"/>
+            <line x1="32" y1="20" x2="36" y2="20"/>
+          </g>
+        </svg>
+        <h3>Daily Rhythm &amp; Regulation</h3>
+        <span class="group-count">— two printables</span>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-mockup">
+            <svg class="doodle-bg" viewBox="0 0 100 100" fill="none">
+              <g stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="20" y1="25" x2="80" y2="25"/>
+                <line x1="20" y1="40" x2="70" y2="40"/>
+                <line x1="20" y1="55" x2="80" y2="55"/>
+                <line x1="20" y1="70" x2="60" y2="70"/>
+                <circle cx="14" cy="25" r="2" fill="currentColor"/>
+                <circle cx="14" cy="40" r="2" fill="currentColor"/>
+                <circle cx="14" cy="55" r="2" fill="currentColor"/>
+                <circle cx="14" cy="70" r="2" fill="currentColor"/>
+              </g>
+            </svg>
+            <span class="label">Daily Rhythm</span>
+          </div>
+          <h4>Daily Rhythm Cards</h4>
+          <p class="benefit">Visual cards for morning, afternoon, and evening routines.</p>
+          <div class="price-row">
+            <span class="price">$8</span>
+            <button class="download-btn">↓ Download</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-mockup">
+            <svg class="doodle-bg" viewBox="0 0 100 100" fill="none">
+              <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <circle cx="30" cy="35" r="8"/>
+                <circle cx="70" cy="35" r="8"/>
+                <circle cx="50" cy="65" r="8"/>
+                <line x1="30" y1="43" x2="50" y2="57"/>
+                <line x1="70" y1="43" x2="50" y2="57"/>
+              </g>
+            </svg>
+            <span class="label">Regulation</span>
+          </div>
+          <h4>Regulation Toolkit</h4>
+          <p class="benefit">Calming strategies + visual cues for big-emotion moments.</p>
+          <div class="price-row">
+            <span class="price">$10</span>
+            <button class="download-btn">↓ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 2: Emotional Growth -->
+    <div class="product-group">
+      <div class="product-group-head">
+        <svg class="product-group-icon" viewBox="0 0 40 40" fill="none">
+          <path d="M 20 32 C 20 32, 7 22, 7 14 C 7 9, 11 7, 14 7 C 17 7, 20 10, 20 10 C 20 10, 23 7, 26 7 C 29 7, 33 9, 33 14 C 33 22, 20 32, 20 32 Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <h3>Emotional Growth</h3>
+        <span class="group-count">— two printables</span>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-mockup">
+            <svg class="doodle-bg" viewBox="0 0 100 100" fill="none">
+              <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <circle cx="25" cy="30" r="10"/>
+                <circle cx="22" cy="28" r="1" fill="currentColor"/>
+                <circle cx="28" cy="28" r="1" fill="currentColor"/>
+                <path d="M 21 33 Q 25 36 29 33"/>
+                <circle cx="55" cy="30" r="10"/>
+                <circle cx="52" cy="28" r="1" fill="currentColor"/>
+                <circle cx="58" cy="28" r="1" fill="currentColor"/>
+                <line x1="51" y1="34" x2="59" y2="34"/>
+                <circle cx="80" cy="30" r="10"/>
+                <circle cx="77" cy="28" r="1" fill="currentColor"/>
+                <circle cx="83" cy="28" r="1" fill="currentColor"/>
+                <path d="M 77 35 Q 80 32 83 35"/>
+                <circle cx="40" cy="60" r="10"/>
+                <circle cx="65" cy="60" r="10"/>
+              </g>
+            </svg>
+            <span class="label">Emotions</span>
+          </div>
+          <h4>Emotions Chart</h4>
+          <p class="benefit">12 illustrated feelings with simple language for naming them.</p>
+          <div class="price-row">
+            <span class="price">$9</span>
+            <button class="download-btn">↓ Download</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-mockup">
+            <svg class="doodle-bg" viewBox="0 0 100 100" fill="none">
+              <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <path d="M 50 75 C 50 75, 25 55, 25 38 C 25 28, 32 24, 38 24 C 44 24, 50 30, 50 30 C 50 30, 56 24, 62 24 C 68 24, 75 28, 75 38 C 75 55, 50 75, 50 75 Z"/>
+                <line x1="35" y1="42" x2="42" y2="42"/>
+                <line x1="58" y1="42" x2="65" y2="42"/>
+              </g>
+            </svg>
+            <span class="label">Gratitude</span>
+          </div>
+          <h4>Gratitude Journal</h4>
+          <p class="benefit">A gentle bedtime practice — three small things, every day.</p>
+          <div class="price-row">
+            <span class="price">$12</span>
+            <button class="download-btn">↓ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 3: Learning & Play -->
+    <div class="product-group">
+      <div class="product-group-head">
+        <svg class="product-group-icon" viewBox="0 0 40 40" fill="none">
+          <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 25 8 L 32 15 L 15 32 L 8 32 L 8 25 Z"/>
+            <line x1="27" y1="10" x2="30" y2="13"/>
+          </g>
+        </svg>
+        <h3>Learning &amp; Play</h3>
+        <span class="group-count">— two printables</span>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-mockup">
+            <svg class="doodle-bg" viewBox="0 0 100 100" fill="none">
+              <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <rect x="20" y="20" width="60" height="55" rx="4"/>
+                <line x1="30" y1="35" x2="70" y2="35"/>
+                <line x1="30" y1="45" x2="65" y2="45"/>
+                <line x1="30" y1="55" x2="70" y2="55"/>
+                <line x1="30" y1="65" x2="55" y2="65"/>
+              </g>
+            </svg>
+            <span class="label">Learning Journal</span>
+          </div>
+          <h4>Learning Journal</h4>
+          <p class="benefit">Open-ended prompts for early literacy &amp; curiosity.</p>
+          <div class="price-row">
+            <span class="price">$11</span>
+            <button class="download-btn">↓ Download</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-mockup">
+            <svg class="doodle-bg" viewBox="0 0 100 100" fill="none">
+              <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+                <rect x="15" y="20" width="70" height="55" rx="4"/>
+                <line x1="15" y1="32" x2="85" y2="32"/>
+                <line x1="35" y1="20" x2="35" y2="75"/>
+                <line x1="55" y1="20" x2="55" y2="75"/>
+                <line x1="75" y1="20" x2="75" y2="75"/>
+                <line x1="15" y1="48" x2="85" y2="48"/>
+                <line x1="15" y1="62" x2="85" y2="62"/>
+              </g>
+            </svg>
+            <span class="label">Calendar</span>
+          </div>
+          <h4>Family Calendar</h4>
+          <p class="benefit">A simple, undated wall calendar with seasonal doodles.</p>
+          <div class="price-row">
+            <span class="price">$10</span>
+            <button class="download-btn">↓ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BUNDLES ═══ -->
+<section class="bundles" id="bundles">
+  <div class="bundles-inner">
+    <div class="section-head">
+      <span class="section-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        better together
+      </span>
+      <h2>Build the <span class="accent">whole rhythm</span> for less.</h2>
+      <p class="section-lede">Curated bundles for the days you want to set up a real rhythm — not piece one together.</p>
+    </div>
+
+    <div class="bundles-grid">
+      <div class="bundle-card" data-save="save 25%">
+        <h3 class="bundle-name">The Calm &amp; Rhythm Bundle</h3>
+        <p class="bundle-desc">Everything you need to bring predictability and calm to busy days. Best for families settling into new routines.</p>
+        <ul class="bundle-includes">
+          <li>Daily Rhythm Cards</li>
+          <li>Regulation Toolkit</li>
+          <li>Family Calendar</li>
+          <li>+ free <em>Morning Pages</em> printable</li>
+        </ul>
+        <div class="bundle-bottom">
+          <div class="bundle-price">
+            <span class="bundle-was">$28</span>
+            <span class="bundle-now">$21</span>
+          </div>
+          <button class="btn-primary" style="padding: 0.85rem 1.6rem; font-size: 0.92rem;">Get the bundle</button>
+        </div>
+      </div>
+
+      <div class="bundle-card" data-save="save 30%">
+        <h3 class="bundle-name">The Big Feelings Bundle</h3>
+        <p class="bundle-desc">For helping little hearts name and process emotions. Perfect for ages 3 – 7 and the parents loving them through it.</p>
+        <ul class="bundle-includes">
+          <li>Emotions Chart</li>
+          <li>Gratitude Journal</li>
+          <li>Learning Journal</li>
+          <li>+ free <em>Calm Corner</em> printable</li>
+        </ul>
+        <div class="bundle-bottom">
+          <div class="bundle-price">
+            <span class="bundle-was">$32</span>
+            <span class="bundle-now">$22</span>
+          </div>
+          <button class="btn-primary" style="padding: 0.85rem 1.6rem; font-size: 0.92rem;">Get the bundle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRAND STORY ═══ -->
+<section class="brand-story" id="story">
+  <div class="brand-story-inner">
+    <div class="brand-story-art">
+      <svg class="doodle doodle-1" viewBox="0 0 50 50" fill="none">
+        <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+          <line x1="25" y1="6" x2="25" y2="14"/>
+          <line x1="25" y1="36" x2="25" y2="44"/>
+          <line x1="6" y1="25" x2="14" y2="25"/>
+          <line x1="36" y1="25" x2="44" y2="25"/>
+        </g>
+        <circle cx="25" cy="25" r="9" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+      <svg class="doodle doodle-2" viewBox="0 0 60 60" fill="none">
+        <g fill="currentColor">
+          <ellipse cx="30" cy="14" rx="6" ry="10"/>
+          <ellipse cx="30" cy="46" rx="6" ry="10"/>
+          <ellipse cx="14" cy="30" rx="10" ry="6"/>
+          <ellipse cx="46" cy="30" rx="10" ry="6"/>
+        </g>
+        <circle cx="30" cy="30" r="6" fill="currentColor"/>
+      </svg>
+      <svg class="doodle doodle-3" viewBox="0 0 32 32" fill="none">
+        <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+          <path d="M 16 4 L 16 28 M 4 16 L 28 16"/>
+        </g>
+      </svg>
+      <div class="placeholder-stamp">
+        <span class="script">a real photo here</span>
+        <span class="label">— mom &amp; child portrait</span>
+      </div>
+    </div>
+
+    <div class="brand-story-content">
+      <span class="script-intro">— from one mom to another —</span>
+      <h2>Made for the small, <span class="accent">slow moments</span> that shape little ones.</h2>
+      <p>I started Boho Bubs &amp; Co. on a Tuesday afternoon, sitting on the kitchen floor with my toddler, both of us a little overwhelmed. I wanted something soft. Something we could come back to. A daily rhythm we didn't have to think about.</p>
+      <p>What started as a single printable for our family has become a small collection of tools that help other moms slow down too. Nothing fancy. Just a calm, intentional something to hold onto on the messy days.</p>
+      <div class="signature">
+        with love,
+        <small>— [founder name]</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        as simple as it sounds
+      </span>
+      <h2>Three <span class="accent">tiny steps</span>, then it's yours forever.</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8 12l3 3 5-6"/>
+          </svg>
+          <span class="step-num">1</span>
+        </div>
+        <h4>Choose your printable</h4>
+        <p>Browse the collection or grab a bundle. Pay once — yours forever.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+          </svg>
+          <span class="step-num">2</span>
+        </div>
+        <h4>Download instantly</h4>
+        <p>Sent to your inbox the moment you check out. No waiting around.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>
+          </svg>
+          <span class="step-num">3</span>
+        </div>
+        <h4>Print &amp; enjoy</h4>
+        <p>Print at home, your local shop, or Staples. Designed for letter or A4 paper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY YOU'LL LOVE US ═══ -->
+<section class="why-love">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z"/></svg>
+        the small things that matter
+      </span>
+      <h2>Why parents come <span class="accent-mustard">back.</span></h2>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="reason">
+        <svg class="reason-icon" viewBox="0 0 64 64" fill="none">
+          <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
+            <path d="M 32 8 C 22 8, 14 16, 14 26 C 14 36, 32 56, 32 56 C 32 56, 50 36, 50 26 C 50 16, 42 8, 32 8 Z"/>
+            <path d="M 24 28 Q 32 22 40 28"/>
+            <circle cx="26" cy="22" r="1.5" fill="currentColor"/>
+            <circle cx="38" cy="22" r="1.5" fill="currentColor"/>
+          </g>
+        </svg>
+        <h4>Made by a real mom</h4>
+        <p>Designed at the kitchen table, tested with real toddlers (and mom-fails).</p>
+      </div>
+      <div class="reason">
+        <svg class="reason-icon" viewBox="0 0 64 64" fill="none">
+          <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round">
+            <circle cx="32" cy="32" r="16"/>
+            <line x1="32" y1="22" x2="32" y2="32"/>
+            <line x1="32" y1="32" x2="40" y2="32"/>
+            <line x1="32" y1="6" x2="32" y2="10"/>
+            <line x1="32" y1="54" x2="32" y2="58"/>
+            <line x1="6" y1="32" x2="10" y2="32"/>
+            <line x1="54" y1="32" x2="58" y2="32"/>
+          </g>
+        </svg>
+        <h4>Screen-free fun</h4>
+        <p>Tools that pull little hands toward paper and crayons, not screens.</p>
+      </div>
+      <div class="reason">
+        <svg class="reason-icon" viewBox="0 0 64 64" fill="none">
+          <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 16 18 L 16 50 L 48 50 L 48 18 Z"/>
+            <line x1="16" y1="26" x2="48" y2="26"/>
+            <circle cx="22" cy="22" r="1.5" fill="currentColor"/>
+            <circle cx="28" cy="22" r="1.5" fill="currentColor"/>
+            <path d="M 24 36 L 28 40 L 36 32"/>
+          </g>
+        </svg>
+        <h4>Yours forever</h4>
+        <p>Print as many times as you want, for as many kids as you have.</p>
+      </div>
+      <div class="reason">
+        <svg class="reason-icon" viewBox="0 0 64 64" fill="none">
+          <g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 32 12 L 36 24 L 48 26 L 39 34 L 42 46 L 32 40 L 22 46 L 25 34 L 16 26 L 28 24 Z" fill="none"/>
+          </g>
+        </svg>
+        <h4>Thoughtfully designed</h4>
+        <p>Every page is hand-drawn and built to feel calm, not busy or overstimulating.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FREEBIE / NEWSLETTER ═══ -->
+<section class="freebie" id="freebie">
+  <svg class="doodle-bg doodle-bg-1" viewBox="0 0 100 100" fill="none">
+    <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M 50 8 L 50 22 M 50 78 L 50 92 M 8 50 L 22 50 M 78 50 L 92 50"/>
+      <path d="M 22 22 L 32 32 M 68 68 L 78 78 M 78 22 L 68 32 M 32 68 L 22 78"/>
+    </g>
+    <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-width="3" fill="none"/>
+  </svg>
+  <svg class="doodle-bg doodle-bg-2" viewBox="0 0 100 100" fill="none">
+    <g fill="currentColor">
+      <ellipse cx="50" cy="20" rx="8" ry="14"/>
+      <ellipse cx="50" cy="80" rx="8" ry="14"/>
+      <ellipse cx="20" cy="50" rx="14" ry="8"/>
+      <ellipse cx="80" cy="50" rx="14" ry="8"/>
+    </g>
+    <circle cx="50" cy="50" r="10" fill="currentColor"/>
+  </svg>
+
+  <div class="freebie-inner">
+    <div class="freebie-content">
+      <span class="script">— a little gift —</span>
+      <h2>Get the <em>Morning Rhythm</em> printable, free.</h2>
+      <p>A simple one-page morning routine you can hand to little ones tomorrow. Pop in your email and we'll send it over.</p>
+      <form class="freebie-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Sent ✓';">
+        <input type="email" placeholder="your email" required>
+        <button type="submit">Send it →</button>
+      </form>
+      <div class="freebie-fineprint">no spam — just slow, thoughtful notes from time to time.</div>
+    </div>
+    <div class="freebie-art">
+      <svg class="freebie-doodle" viewBox="0 0 200 200" fill="none">
+        <g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Paper outline -->
+          <rect x="40" y="30" width="120" height="150" rx="6"/>
+          <!-- Header line -->
+          <line x1="55" y1="55" x2="145" y2="55"/>
+          <!-- Sun doodle -->
+          <circle cx="80" cy="85" r="10"/>
+          <g stroke-width="2">
+            <line x1="80" y1="68" x2="80" y2="73"/>
+            <line x1="80" y1="97" x2="80" y2="102"/>
+            <line x1="63" y1="85" x2="68" y2="85"/>
+            <line x1="92" y1="85" x2="97" y2="85"/>
+          </g>
+          <!-- Items -->
+          <line x1="100" y1="80" x2="145" y2="80"/>
+          <line x1="100" y1="90" x2="135" y2="90"/>
+          <line x1="55" y1="115" x2="145" y2="115"/>
+          <line x1="55" y1="130" x2="130" y2="130"/>
+          <line x1="55" y1="145" x2="145" y2="145"/>
+          <line x1="55" y1="160" x2="120" y2="160"/>
+        </g>
+      </svg>
+      <div class="stamp">free with your email ✿</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <svg class="sun-mark" viewBox="0 0 100 100" fill="none">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M 50 5 Q 47 12 50 18 Q 53 12 50 5"/>
+            <path d="M 82 18 Q 76 22 75 28 Q 80 26 82 18"/>
+            <path d="M 95 50 Q 88 47 82 50 Q 88 53 95 50"/>
+            <path d="M 82 82 Q 76 78 72 75 Q 76 80 82 82"/>
+            <path d="M 50 95 Q 47 88 50 82 Q 53 88 50 95"/>
+            <path d="M 18 82 Q 22 76 28 75 Q 24 80 18 82"/>
+            <path d="M 5 50 Q 12 47 18 50 Q 12 53 5 50"/>
+            <path d="M 18 18 Q 24 22 28 25 Q 22 22 18 18"/>
+          </g>
+          <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="3" fill="none"/>
+          <circle cx="42" cy="46" r="2" fill="currentColor"/>
+          <circle cx="58" cy="46" r="2" fill="currentColor"/>
+          <path d="M 42 56 Q 50 62 58 56" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="wordmark">
+          <span class="name">Boho Bubs &amp; Co.</span>
+          <span class="tagline">— slow days, soft rhythms</span>
+        </div>
+      </a>
+      <p>Thoughtfully designed printables for moms raising little ones. Made with love, designed for slow days.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.42 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.42-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.42-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.42-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.42 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.69.93 3.36.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.31 1.35 20.64.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#shop">All printables</a></li>
+        <li><a href="#bundles">Bundles</a></li>
+        <li><a href="#shop">Daily rhythm</a></li>
+        <li><a href="#shop">Big feelings</a></li>
+        <li><a href="#shop">Learning &amp; play</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#freebie">Free printable</a></li>
+        <li><a href="#">Journal</a></li>
+        <li><a href="#">Affiliates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">Download help</a></li>
+        <li><a href="#">Printing tips</a></li>
+        <li><a href="#">Refund policy</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Boho Bubs &amp; Co. · Made with love for slow days.</span>
+    <span class="built-by">Concept by <a href="https://lushand.co" target="_blank" rel="noopener">Lush &amp; Co.</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
